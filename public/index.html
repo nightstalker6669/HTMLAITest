@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BusinessElite Plus Forums</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="site-header">
+      <div class="brand">
+        <img src="/assets/logo.svg" alt="BusinessElite Plus" class="brand__logo" />
+        <div>
+          <h1>BusinessElite Plus</h1>
+          <p>High-tech Minecraft community forums</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="https://businesseliteplus.org" target="_blank" rel="noopener">Home</a>
+        <a href="https://discord.gg/businesseliteplus" target="_blank" rel="noopener">Discord</a>
+        <a href="https://modrinth.com/modpack/business-elite" target="_blank" rel="noopener">Modpack</a>
+      </nav>
+      <div class="user-panel" id="userPanel"></div>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel--auth">
+        <h2>Join the conversation</h2>
+        <form class="form" id="registerForm">
+          <h3>Create account</h3>
+          <label>
+            Username
+            <input type="text" name="username" required autocomplete="username" />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" required autocomplete="new-password" />
+          </label>
+          <button type="submit" class="btn btn--primary">Register &amp; Sign In</button>
+        </form>
+
+        <form class="form" id="loginForm">
+          <h3>Sign in</h3>
+          <label>
+            Username or Email
+            <input type="text" name="username" required autocomplete="username" />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" required autocomplete="current-password" />
+          </label>
+          <button type="submit" class="btn">Sign In</button>
+        </form>
+
+        <form class="form" id="mojangForm">
+          <h3>Mojang Sign In</h3>
+          <p class="form__hint">Authenticate using your classic Mojang account.</p>
+          <label>
+            Mojang Email or Username
+            <input type="text" name="username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" required />
+          </label>
+          <button type="submit" class="btn btn--outline">Sign in with Mojang</button>
+        </form>
+
+        <div class="oauth-buttons">
+          <a id="discordLogin" class="btn btn--discord" href="/api/auth/discord">
+            <span>Connect with Discord</span>
+          </a>
+          <a id="microsoftLogin" class="btn btn--microsoft" href="/api/auth/microsoft">
+            <span>Sign in with Microsoft</span>
+          </a>
+        </div>
+
+        <p class="panel__footnote">
+          Powered by MySQL-backed services with secure integrations for Discord, Microsoft, and Mojang authentication.
+        </p>
+      </section>
+
+      <section class="panel panel--content">
+        <div class="hero">
+          <div class="hero__text">
+            <h2>Shape the future of BusinessElite Plus</h2>
+            <p>
+              Trade strategies, automation blueprints, and server updates with fellow tycoons. The forums are the hub for
+              everything BusinessElite Plus.
+            </p>
+          </div>
+          <div class="hero__cta">
+            <button class="btn btn--primary" id="newThreadButton" disabled>Create a Thread</button>
+          </div>
+        </div>
+
+        <div class="forum-grid">
+          <aside class="forum-list">
+            <h3>Forums</h3>
+            <ul id="forums"></ul>
+          </aside>
+          <section class="thread-view">
+            <div id="threadsPanel" class="threads">
+              <p class="empty-state">Select a forum to browse the latest topics.</p>
+            </div>
+            <div id="threadDetail" class="thread-detail hidden"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <template id="threadComposer">
+      <form class="form" id="threadForm">
+        <h3>Create a thread in <span data-bind="forum-title"></span></h3>
+        <label>
+          Title
+          <input type="text" name="title" required maxlength="150" />
+        </label>
+        <label>
+          Message
+          <textarea name="body" rows="6" required></textarea>
+        </label>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Publish Thread</button>
+          <button type="button" class="btn btn--ghost" data-action="cancel">Cancel</button>
+        </div>
+      </form>
+    </template>
+
+    <template id="replyComposer">
+      <form class="form form--inline" id="replyForm">
+        <label class="sr-only" for="replyBody">Reply</label>
+        <textarea id="replyBody" name="body" rows="4" placeholder="Share your insights..." required></textarea>
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary">Post Reply</button>
+        </div>
+      </form>
+    </template>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
